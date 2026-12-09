@@ -7,13 +7,11 @@ class Target {
 
   float radius;
   color targetColor;
+  
 // Set the basic movement and color change for the targets
   Target() {
     // Create a random starting position
-    position = new PVector(
-      random(45, 355),
-      random(115, 315)
-    );
+    position = new PVector(random(45, 355), random(115, 315));
 
     // Give the target an initial velocity
     velocity = PVector.random2D();
@@ -31,6 +29,7 @@ class Target {
       targetColor = color(220, 50, 50);
     }
   }
+  
 // Movement and boundary bouncing
   void update() {
     // Apply a small random acceleration
@@ -66,3 +65,27 @@ class Target {
       velocity.y *= -1;
     }
   }
+  
+// Draw the basic target
+  void display() {
+    noStroke();
+
+    // Draw the target
+    fill(targetColor);
+    ellipse(position.x, position.y, radius * 2, radius * 2);
+
+    // Draw the inner target circle
+    fill(255);
+    ellipse(position.x, position.y, radius, radius);
+
+    fill(targetColor);
+    ellipse(position.x, position.y, 7, 7);
+  }
+  
+// Check whether the mouse click hits the target, then return
+  boolean isHit(float mouseX, float mouseY) {
+    float distance = dist(mouseX, mouseY, position.x, position.y);
+
+    return distance <= radius;
+  }
+}
