@@ -31,3 +31,38 @@ class Target {
       targetColor = color(220, 50, 50);
     }
   }
+// Movement and boundary bouncing
+  void update() {
+    // Apply a small random acceleration
+    acceleration.set(
+      random(-0.02, 0.02),
+      random(-0.02, 0.02)
+    );
+
+    velocity.add(acceleration);
+    velocity.limit(1.3);
+
+    position.add(velocity);
+
+    // Bounce off the left and right boundaries
+    if (position.x - radius < 20) {
+      position.x = 20 + radius;
+      velocity.x *= -1;
+    }
+
+    if (position.x + radius > 380) {
+      position.x = 380 - radius;
+      velocity.x *= -1;
+    }
+
+    // Bounce off the top and bottom boundaries
+    if (position.y - radius < 90) {
+      position.y = 90 + radius;
+      velocity.y *= -1;
+    }
+
+    if (position.y + radius > 340) {
+      position.y = 340 - radius;
+      velocity.y *= -1;
+    }
+  }
